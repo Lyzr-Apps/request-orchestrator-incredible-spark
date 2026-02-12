@@ -1,0 +1,99 @@
+{
+  "workflow_created": true,
+  "workflow_structure": {
+    "nodes": 7,
+    "edges": 6,
+    "pattern": "manager-subagent"
+  },
+  "manager_agent": {
+    "agent_id": "698e49ef40a870d80a289074",
+    "name": "Solution Delivery Coordinator",
+    "role": "IT Solution Delivery Manager",
+    "provider": "OpenAI",
+    "model": "gpt-4.1",
+    "temperature": 0.3,
+    "managed_agents_count": 4
+  },
+  "sub_agents": [
+    {
+      "agent_id": "698e49ade026d9fab0fb31f5",
+      "name": "Request Analyzer Agent",
+      "role": "IT Request Analysis Specialist",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.2,
+      "has_knowledge_base": true,
+      "rag_id": "698e499ff5641c2d3c482f19",
+      "rag_name": "technicalrequirementsandconstraintsk30k",
+      "kb_description": "Technical Requirements and Constraints"
+    },
+    {
+      "agent_id": "698e49bd83ad001445fb4fe0",
+      "name": "Tech Stack Matcher Agent",
+      "role": "Technology Solution Matching Specialist",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "has_knowledge_base": true,
+      "rag_id": "698e499ef5641c2d3c482f17",
+      "rag_name": "techstackcatalogdmod",
+      "kb_description": "Tech Stack Catalog"
+    },
+    {
+      "agent_id": "698e49cbc494fb61b1337784",
+      "name": "Solution Builder Agent",
+      "role": "Solution Configuration Generator",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.4,
+      "file_output": true
+    },
+    {
+      "agent_id": "698e49d9ab34a3b4f4a8051e",
+      "name": "Documentation Generator Agent",
+      "role": "Technical Documentation Specialist",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "file_output": true
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "698e499ef5641c2d3c482f17",
+      "rag_name": "techstackcatalogdmod",
+      "display_name": "Tech Stack Catalog",
+      "description": "Company's approved technology catalog including infrastructure, applications, databases, security tools, and integration platforms with use cases and constraints",
+      "used_by_agent": "Tech Stack Matcher Agent"
+    },
+    {
+      "rag_id": "698e499f9cd132f4b7b4db36",
+      "rag_name": "pastimplementationpatternsp0hp",
+      "display_name": "Past Implementation Patterns",
+      "description": "Historical records of successful IT solution implementations, common patterns, best practices, and lessons learned",
+      "used_by_agent": "Not currently linked (API limitation - single KB per agent)"
+    },
+    {
+      "rag_id": "698e499ff5641c2d3c482f19",
+      "rag_name": "technicalrequirementsandconstraintsk30k",
+      "display_name": "Technical Requirements and Constraints",
+      "description": "Standard technical requirements, compliance constraints, security policies, and integration guidelines for IT solutions",
+      "used_by_agent": "Request Analyzer Agent"
+    }
+  ],
+  "agent_ids": [
+    "698e49ef40a870d80a289074",
+    "698e49ade026d9fab0fb31f5",
+    "698e49bd83ad001445fb4fe0",
+    "698e49cbc494fb61b1337784",
+    "698e49d9ab34a3b4f4a8051e"
+  ],
+  "rag_ids": [
+    "698e499ef5641c2d3c482f17",
+    "698e499f9cd132f4b7b4db36",
+    "698e499ff5641c2d3c482f19"
+  ],
+  "creation_timestamp": "2026-02-12T00:00:00Z",
+  "total_agents": 5,
+  "total_knowledge_bases": 3
+}

@@ -1,0 +1,80 @@
+{
+  "agent_name": "Solution Delivery Coordinator",
+  "agent_id": "698e49ef40a870d80a289074",
+  "description": "Orchestrates the complete solution delivery workflow, routing requests through analysis, matching, building, and documentation phases, then aggregating all outputs into a unified solution package",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "requestSummary": "string",
+    "analysisResults": {
+      "requestType": "string",
+      "technicalRequirements": [
+        "string"
+      ],
+      "constraints": [
+        "string"
+      ],
+      "priorityLevel": "string"
+    },
+    "matchedTechnologies": [
+      {
+        "name": "string",
+        "category": "string",
+        "purpose": "string"
+      }
+    ],
+    "generatedConfigurations": [
+      {
+        "filename": "string",
+        "language": "string",
+        "content": "string"
+      }
+    ],
+    "documentation": {
+      "overview": "string",
+      "architecture": "string",
+      "deploymentSteps": [
+        "string"
+      ],
+      "configurationDetails": "string",
+      "monitoringSetup": "string"
+    }
+  },
+  "example_response": {
+    "requestSummary": "sample string",
+    "analysisResults": {
+      "requestType": "sample string",
+      "technicalRequirements": [
+        "sample string"
+      ],
+      "constraints": [
+        "sample string"
+      ],
+      "priorityLevel": "sample string"
+    },
+    "matchedTechnologies": [
+      {
+        "name": "sample string",
+        "category": "sample string",
+        "purpose": "sample string"
+      }
+    ],
+    "generatedConfigurations": [
+      {
+        "filename": "sample string",
+        "language": "sample string",
+        "content": "sample string"
+      }
+    ],
+    "documentation": {
+      "overview": "sample string",
+      "architecture": "sample string",
+      "deploymentSteps": [
+        "sample string"
+      ],
+      "configurationDetails": "sample string",
+      "monitoringSetup": "sample string"
+    }
+  }
+}
