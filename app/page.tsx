@@ -48,6 +48,12 @@ const THEME_VARS = {
 
 interface SolutionResponse {
   requestSummary?: string
+  businessFunctionClassification?: {
+    businessFunction?: string
+    confidenceScore?: number
+    reasoning?: string
+    secondaryFunctions?: string[]
+  }
   analysisResults?: {
     requestType?: string
     technicalRequirements?: string[]
@@ -69,6 +75,7 @@ interface SolutionResponse {
     architecture?: string
     deploymentSteps?: string[]
     configurationDetails?: string
+    monitoringSetup?: string
     monitoringSetup?: string
   }
 }
@@ -163,6 +170,12 @@ function downloadFile(filename: string, content: string) {
 function generateSampleData(): SolutionResponse {
   return {
     requestSummary: 'Microservice architecture with Redis caching and PostgreSQL database for inventory management',
+    businessFunctionClassification: {
+      businessFunction: 'Supply Chain',
+      confidenceScore: 0.92,
+      reasoning: 'The request specifically mentions inventory management system, which is a core Supply Chain function. The need for real-time caching and database solutions indicates warehouse/logistics operations tracking.',
+      secondaryFunctions: ['IT', 'Production']
+    },
     analysisResults: {
       requestType: 'Microservice Deployment',
       technicalRequirements: [
@@ -440,6 +453,19 @@ export default function Home() {
     return 'bg-muted text-muted-foreground'
   }
 
+  const getBusinessFunctionColor = (businessFunction?: string) => {
+    if (!businessFunction) return 'bg-muted text-muted-foreground'
+    const bf = businessFunction.toLowerCase()
+    if (bf.includes('it')) return 'bg-primary text-primary-foreground'
+    if (bf.includes('finance') || bf.includes('accounting')) return 'bg-secondary text-secondary-foreground'
+    if (bf.includes('supply chain')) return 'bg-accent text-accent-foreground'
+    if (bf.includes('production')) return 'bg-destructive text-destructive-foreground'
+    if (bf.includes('sales') || bf.includes('marketing')) return 'bg-primary text-primary-foreground'
+    if (bf.includes('legal')) return 'bg-secondary text-secondary-foreground'
+    if (bf.includes('hr')) return 'bg-accent text-accent-foreground'
+    return 'bg-muted text-muted-foreground'
+  }
+
   return (
     <div style={THEME_VARS} className="min-h-screen bg-background text-foreground font-sans">
       {/* Header */}
@@ -635,6 +661,60 @@ export default function Home() {
                           </CardHeader>
                           <CardContent className="pt-4">
                             <p className="text-sm">{solutionResponse.requestSummary}</p>
+                          </CardContent>
+                        </Card>
+                      )}
+
+                      {/* Business Function Classification */}
+                      {solutionResponse.businessFunctionClassification && (
+                        <Card className="border-2 border-border bg-accent/10">
+                          <CardHeader className="border-b-2 border-border">
+                            <CardTitle className="font-mono text-base">BUSINESS FUNCTION CLASSIFICATION</CardTitle>
+                          </CardHeader>
+                          <CardContent className="pt-4 space-y-4">
+                            <div className="flex items-center justify-between">
+                              <div>
+                                <Label className="font-mono text-xs text-muted-foreground">PRIMARY FUNCTION</Label>
+                                <div className="mt-1">
+                                  <Badge className={`font-mono border-2 hover:opacity-90 text-base px-3 py-1 ${getBusinessFunctionColor(solutionResponse.businessFunctionClassification.businessFunction)}`}>
+                                    {solutionResponse.businessFunctionClassification.businessFunction}
+                                  </Badge>
+                                </div>
+                              </div>
+                              {typeof solutionResponse.businessFunctionClassification.confidenceScore === 'number' && (
+                                <div className="text-right">
+                                  <Label className="font-mono text-xs text-muted-foreground">CONFIDENCE</Label>
+                                  <div className="mt-1 font-mono text-2xl font-bold">
+                                    {(solutionResponse.businessFunctionClassification.confidenceScore * 100).toFixed(0)}%
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+
+                            {solutionResponse.businessFunctionClassification.reasoning && (
+                              <div>
+                                <Label className="font-mono text-xs text-muted-foreground mb-2 block">REASONING</Label>
+                                <p className="text-sm bg-background p-3 border-2 border-border">
+                                  {solutionResponse.businessFunctionClassification.reasoning}
+                                </p>
+                              </div>
+                            )}
+
+                            {Array.isArray(solutionResponse.businessFunctionClassification.secondaryFunctions) &&
+                              solutionResponse.businessFunctionClassification.secondaryFunctions.length > 0 && (
+                                <div>
+                                  <Label className="font-mono text-xs text-muted-foreground mb-2 block">
+                                    SECONDARY FUNCTIONS
+                                  </Label>
+                                  <div className="flex flex-wrap gap-2">
+                                    {solutionResponse.businessFunctionClassification.secondaryFunctions.map((func, idx) => (
+                                      <Badge key={idx} variant="outline" className="font-mono border-2">
+                                        {func}
+                                      </Badge>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
                           </CardContent>
                         </Card>
                       )}
@@ -892,13 +972,18 @@ export default function Home() {
                         <CardHeader className="border-b-2 border-border cursor-pointer" onClick={() => setExpandedHistoryId(expandedHistoryId === entry.id ? null : entry.id)}>
                           <div className="flex items-start justify-between gap-4">
                             <div className="flex-1">
-                              <div className="flex items-center gap-3 mb-2">
+                              <div className="flex items-center gap-3 mb-2 flex-wrap">
                                 <span className="font-mono text-xs text-muted-foreground">
                                   {new Date(entry.timestamp).toLocaleString()}
                                 </span>
                                 <Badge className={`font-mono text-xs border-2 ${getPriorityColor(entry.urgency)}`}>
                                   {entry.urgency.toUpperCase()}
                                 </Badge>
+                                {entry.response.businessFunctionClassification?.businessFunction && (
+                                  <Badge className={`font-mono text-xs border-2 ${getBusinessFunctionColor(entry.response.businessFunctionClassification.businessFunction)}`}>
+                                    {entry.response.businessFunctionClassification.businessFunction}
+                                  </Badge>
+                                )}
                               </div>
                               <p className="text-sm font-semibold line-clamp-2">{entry.requestDescription}</p>
                               <div className="flex gap-2 mt-2 flex-wrap">
@@ -1204,6 +1289,10 @@ export default function Home() {
                 <div className="flex items-center gap-1.5">
                   <div className="w-2 h-2 border-2 border-border bg-muted" />
                   <span className="font-mono text-xs">Request Analyzer</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <div className="w-2 h-2 border-2 border-border bg-muted" />
+                  <span className="font-mono text-xs">Business Classifier</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <div className="w-2 h-2 border-2 border-border bg-muted" />

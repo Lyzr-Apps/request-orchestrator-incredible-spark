@@ -1,0 +1,24 @@
+{
+  "agent_name": "Business Function Classifier Agent",
+  "agent_id": "698f1e9391f31b6dcaa1436d",
+  "description": "Classifies IT requests into business functions based on request context and requester information: IT, Finance and Accounting, Supply Chain, Production, Sales and Marketing, Legal (compliance/sustainability), or HR",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "businessFunction": "string",
+    "confidenceScore": "number",
+    "reasoning": "string",
+    "secondaryFunctions": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "businessFunction": "sample string",
+    "confidenceScore": 0,
+    "reasoning": "sample string",
+    "secondaryFunctions": [
+      "sample string"
+    ]
+  }
+}

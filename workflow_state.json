@@ -1,8 +1,8 @@
 {
   "workflow_created": true,
   "workflow_structure": {
-    "nodes": 7,
-    "edges": 6,
+    "nodes": 8,
+    "edges": 11,
     "pattern": "manager-subagent"
   },
   "manager_agent": {
@@ -12,7 +12,14 @@
     "provider": "OpenAI",
     "model": "gpt-4.1",
     "temperature": 0.3,
-    "managed_agents_count": 4
+    "managed_agents_count": 5,
+    "managed_agents": [
+      "698e49ade026d9fab0fb31f5",
+      "698f1e9391f31b6dcaa1436d",
+      "698e49bd83ad001445fb4fe0",
+      "698e49cbc494fb61b1337784",
+      "698e49d9ab34a3b4f4a8051e"
+    ]
   },
   "sub_agents": [
     {
@@ -26,6 +33,15 @@
       "rag_id": "698e499ff5641c2d3c482f19",
       "rag_name": "technicalrequirementsandconstraintsk30k",
       "kb_description": "Technical Requirements and Constraints"
+    },
+    {
+      "agent_id": "698f1e9391f31b6dcaa1436d",
+      "name": "Business Function Classifier Agent",
+      "role": "Business Function Classification Specialist",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "has_knowledge_base": false
     },
     {
       "agent_id": "698e49bd83ad001445fb4fe0",
@@ -84,6 +100,7 @@
   "agent_ids": [
     "698e49ef40a870d80a289074",
     "698e49ade026d9fab0fb31f5",
+    "698f1e9391f31b6dcaa1436d",
     "698e49bd83ad001445fb4fe0",
     "698e49cbc494fb61b1337784",
     "698e49d9ab34a3b4f4a8051e"
@@ -94,6 +111,8 @@
     "698e499ff5641c2d3c482f19"
   ],
   "creation_timestamp": "2026-02-12T00:00:00Z",
-  "total_agents": 5,
+  "last_updated": "2026-02-13T00:00:00Z",
+  "total_agents": 6,
+  "total_sub_agents": 5,
   "total_knowledge_bases": 3
 }
